@@ -1,6 +1,6 @@
 # Bifrost
 
-> *"The Bifrost: the rainbow bridge between the realms, watched over by Heimdall."*
+> *"The Bifrost: the way between the realms, watched over by Heimdall."*
 
 Bifrost is the one portal to every app of the suite. Each app is a credit-card-sized card with its name, a short
 description, its **live version** and its **state**. Click a card to open the app in a new tab.

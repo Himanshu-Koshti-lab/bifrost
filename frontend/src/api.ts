@@ -7,7 +7,6 @@ export interface App {
   url: string
   group: string
   accent: string
-  glyph: string
   namespace: string | null
   deployment: string | null
   state: State

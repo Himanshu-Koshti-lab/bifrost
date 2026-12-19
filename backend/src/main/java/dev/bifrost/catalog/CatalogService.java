@@ -1,4 +1,4 @@
-package dev.sanctum.catalog;
+package dev.bifrost.catalog;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -12,8 +12,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import dev.sanctum.kube.KubeClient;
-import dev.sanctum.kube.KubeProperties;
+import dev.bifrost.kube.KubeClient;
+import dev.bifrost.kube.KubeProperties;
 import tools.jackson.databind.JsonNode;
 
 /**

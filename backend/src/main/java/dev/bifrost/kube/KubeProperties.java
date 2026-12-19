@@ -1,4 +1,4 @@
-package dev.sanctum.kube;
+package dev.bifrost.kube;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param url the API server; blank means in-cluster (https://kubernetes.default.svc with the service account token)
  * @param cacheSeconds how long one answer is reused
  */
-@ConfigurationProperties(prefix = "sanctum.kube")
+@ConfigurationProperties(prefix = "bifrost.kube")
 public record KubeProperties(String url, Integer cacheSeconds) {
 
 	public KubeProperties {

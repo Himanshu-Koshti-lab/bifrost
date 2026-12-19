@@ -1,4 +1,4 @@
-package dev.sanctum.auth;
+package dev.bifrost.auth;
 
 import java.util.Map;
 
@@ -58,7 +58,7 @@ public class AuthController {
 	}
 
 	/**
-	 * Ends only Sanctum's session, as with "Sign in with Google": the person stays signed in to Heimdall and the other
+	 * Ends only Bifrost's session, as with "Sign in with Google": the person stays signed in to Heimdall and the other
 	 * apps.
 	 */
 	@PostMapping("/logout")

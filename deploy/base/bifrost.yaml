@@ -1,18 +1,18 @@
-# Sanctum reads Deployments (version = image tag, state = ready replicas) through the Kubernetes API with its own
+# Bifrost reads Deployments (version = image tag, state = ready replicas) through the Kubernetes API with its own
 # service account. What it may read: get/list on Deployments, granted per namespace by RoleBindings in the overlay.
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: sanctum
-  labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+  name: bifrost
+  labels: {app.kubernetes.io/name: bifrost, app.kubernetes.io/part-of: bifrost}
 ---
 # A ClusterRole is only the list of rights; it grants nothing until a RoleBinding uses it in a namespace. So one
 # definition, bound in infra-dev and product-dev only (deploy/overlays/dev/rbac.yaml), not cluster-wide.
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: sanctum-deployment-reader
-  labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+  name: bifrost-deployment-reader
+  labels: {app.kubernetes.io/name: bifrost, app.kubernetes.io/part-of: bifrost}
 rules:
   - apiGroups: [apps]
     resources: [deployments]
@@ -21,10 +21,10 @@ rules:
 apiVersion: v1
 kind: Service
 metadata:
-  name: sanctum
-  labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+  name: bifrost
+  labels: {app.kubernetes.io/name: bifrost, app.kubernetes.io/part-of: bifrost}
 spec:
-  selector: {app.kubernetes.io/name: sanctum}
+  selector: {app.kubernetes.io/name: bifrost}
   ports:
     - name: http
       port: 8105
@@ -33,38 +33,38 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: sanctum
-  labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+  name: bifrost
+  labels: {app.kubernetes.io/name: bifrost, app.kubernetes.io/part-of: bifrost}
 spec:
   # One replica: sign-in sessions live in the pod's memory (a restart signs people out; Heimdall signs them straight
   # back in through its account chooser).
   replicas: 1
   selector:
-    matchLabels: {app.kubernetes.io/name: sanctum}
+    matchLabels: {app.kubernetes.io/name: bifrost}
   template:
     metadata:
-      labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+      labels: {app.kubernetes.io/name: bifrost, app.kubernetes.io/part-of: bifrost}
     spec:
       enableServiceLinks: false
-      serviceAccountName: sanctum   # its token is mounted: Sanctum itself calls the Kubernetes API
+      serviceAccountName: bifrost   # its token is mounted: Bifrost itself calls the Kubernetes API
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
         runAsGroup: 10001
         seccompProfile: {type: RuntimeDefault}
       containers:
-        - name: sanctum
-          image: sanctum:0.1.0               # the release version: bumped with backend/pom.xml
+        - name: bifrost
+          image: bifrost:0.1.0               # the release version: bumped with backend/pom.xml
           imagePullPolicy: IfNotPresent      # loaded into kind by `make deploy`, not pulled from a registry
           ports:
             - name: http
               containerPort: 8105
           envFrom:
-            # SANCTUM_HEIMDALL_CLIENT_SECRET (`make heimdall-secret`). Without it Sanctum does not start: there is
+            # BIFROST_HEIMDALL_CLIENT_SECRET (`make heimdall-secret`). Without it Bifrost does not start: there is
             # no other sign-in.
-            - secretRef: {name: sanctum-heimdall}
+            - secretRef: {name: bifrost-heimdall}
           env:
-            - {name: SANCTUM_APPS_FILE, value: /config/apps.yml}
+            - {name: BIFROST_APPS_FILE, value: /config/apps.yml}
           volumeMounts:
             - {name: apps, mountPath: /config, readOnly: true}
             - {name: tmp, mountPath: /tmp}   # the root filesystem is read-only; Tomcat needs a temp dir
@@ -88,6 +88,6 @@ spec:
       volumes:
         # The catalogue. kustomize names the ConfigMap with a hash of apps.yml, so editing it rolls the pod.
         - name: apps
-          configMap: {name: sanctum-apps}
+          configMap: {name: bifrost-apps}
         - name: tmp
           emptyDir: {}

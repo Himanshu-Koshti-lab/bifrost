@@ -8,11 +8,11 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>dev.sanctum</groupId>
-	<artifactId>sanctum</artifactId>
+	<groupId>dev.bifrost</groupId>
+	<artifactId>bifrost</artifactId>
 	<version>0.1.0</version>
-	<name>sanctum</name>
-	<description>Sanctum: one portal to every app of the suite, with each app's version and state read from Kubernetes</description>
+	<name>bifrost</name>
+	<description>Bifrost: one portal to every app of the suite, with each app's version and state read from Kubernetes</description>
 
 	<properties>
 		<java.version>25</java.version>

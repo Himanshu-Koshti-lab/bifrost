@@ -1,4 +1,4 @@
-package dev.sanctum;
+package dev.bifrost;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -12,8 +12,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest(properties = { "SANCTUM_APPS_FILE=src/test/resources/test-apps.yml",
-		"SANCTUM_HEIMDALL_CLIENT_SECRET=test-secret", "SANCTUM_KUBE_URL=http://127.0.0.1:9" })
+@SpringBootTest(properties = { "BIFROST_APPS_FILE=src/test/resources/test-apps.yml",
+		"BIFROST_HEIMDALL_CLIENT_SECRET=test-secret", "BIFROST_KUBE_URL=http://127.0.0.1:9" })
 @AutoConfigureMockMvc
 class SecurityTest {
 
@@ -40,7 +40,7 @@ class SecurityTest {
 			.getResponse()
 			.getRedirectedUrl();
 		assertThat(location).startsWith("http://localhost:8196/oauth2/authorize?")
-			.contains("client_id=sanctum")
+			.contains("client_id=bifrost")
 			.contains("code_challenge_method=S256");
 	}
 

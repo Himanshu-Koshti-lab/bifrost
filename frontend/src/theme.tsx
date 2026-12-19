@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 export type Theme = 'dark' | 'light'
-const KEY = 'sanctum.theme'
+const KEY = 'bifrost.theme'
 
 /** The saved choice, else the system setting. index.html applies the same rule before the first paint. */
 function current(): Theme {

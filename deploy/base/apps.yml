@@ -1,13 +1,13 @@
-# The apps on Sanctum's portal, in this order. In kind this file is the ConfigMap sanctum-apps (kustomize builds it,
-# and a change rolls Sanctum by itself); locally `make backend` reads it from here.
+# The apps on Bifrost's portal, in this order. In kind this file is the ConfigMap bifrost-apps (kustomize builds it,
+# and a change rolls Bifrost by itself); locally `make backend` reads it from here.
 #
 #   url          where the browser opens the app: its kubectl port-forward on localhost
 #   namespace,   the Deployment whose image tag is the version and whose ready replicas are the state;
 #   deployment   leave both out for an app outside Kubernetes
 #   container    which container's image is the version (default: the one named like the deployment)
 #   group        infra or product
-#   accent       the card colour; glyph: the letters on the card
-sanctum:
+#   accent       the card colour
+bifrost:
   apps:
     - id: red-skull
       name: Red Skull
@@ -17,7 +17,6 @@ sanctum:
       namespace: infra-dev
       deployment: red-skull
       accent: "#dc2626"
-      glyph: RS
     - id: hawkeye
       name: Hawkeye
       description: Kafka console. Topics, consumer groups and the live event flow.
@@ -26,7 +25,6 @@ sanctum:
       namespace: infra-dev
       deployment: hawkeye
       accent: "#9333ea"
-      glyph: HE
     - id: heimdall
       name: Heimdall
       description: Identity provider. "Sign in with Heimdall" for every app (OpenID Connect).
@@ -35,7 +33,6 @@ sanctum:
       namespace: infra-dev
       deployment: heimdall
       accent: "#0d9488"
-      glyph: HD
     - id: pgaas
       name: PGaas
       description: Postgres as a service. Databases on request, delivered by the pgaas-agent.
@@ -44,7 +41,6 @@ sanctum:
       namespace: infra-dev
       deployment: pgaas
       accent: "#2563eb"
-      glyph: PG
     - id: rpaas
       name: RPaaS
       description: Release platform. Releases and their ServiceNow change requests.
@@ -53,7 +49,6 @@ sanctum:
       namespace: infra-dev
       deployment: rpaas
       accent: "#ea580c"
-      glyph: RP
     - id: vault-manager
       name: Vault Manager
       description: Secrets vault. Write-only secrets, read by apps, never shown again.
@@ -62,7 +57,6 @@ sanctum:
       namespace: infra-dev
       deployment: vault-manager
       accent: "#65a30d"
-      glyph: VM
     - id: eds
       name: EDS
       description: Event Data Service. Validates card swipes on Kafka and approves them.
@@ -71,7 +65,6 @@ sanctum:
       namespace: product-dev
       deployment: eds
       accent: "#0891b2"
-      glyph: EDS
     - id: ers
       name: ERS
       description: Event Register Service. Apps register to produce or consume versioned events.
@@ -80,7 +73,6 @@ sanctum:
       namespace: product-dev
       deployment: ers
       accent: "#d97706"
-      glyph: ERS
     - id: falcon
       name: Falcon
       description: Spending dashboard. Approved card swipes by card and merchant.
@@ -89,7 +81,6 @@ sanctum:
       namespace: product-dev
       deployment: falcon
       accent: "#4f46e5"
-      glyph: FA
     - id: taskmanager
       name: TaskManager
       description: Task tracker. Tasks, boards and due dates.
@@ -98,4 +89,3 @@ sanctum:
       namespace: product-dev
       deployment: taskmanager
       accent: "#059669"
-      glyph: TM

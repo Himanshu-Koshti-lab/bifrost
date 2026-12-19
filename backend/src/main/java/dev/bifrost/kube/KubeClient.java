@@ -1,4 +1,4 @@
-package dev.sanctum.kube;
+package dev.bifrost.kube;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,7 +23,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * A very small read-only Kubernetes client: it only GETs single Deployments. Plain JDK HttpClient instead of a client
- * library, because that is all Sanctum needs.
+ * library, because that is all Bifrost needs.
  * <p>
  * In the cluster it uses the pod's service account: the token (re-read on every call, since Kubernetes rotates it)
  * and the cluster CA. What it may read is set by RBAC in deploy/ (get on Deployments in infra-dev and product-dev).
@@ -79,7 +79,7 @@ public class KubeClient {
 				case 200 -> Optional.of(json.readTree(body));
 				case 404 -> Optional.empty();
 				case 401, 403 -> throw new KubeException("Kubernetes refused to show deployment " + namespace + "/" + name
-						+ " (HTTP " + response.statusCode() + "): check Sanctum's RBAC");
+						+ " (HTTP " + response.statusCode() + "): check Bifrost's RBAC");
 				default -> throw new KubeException("Kubernetes answered HTTP " + response.statusCode());
 			};
 		}

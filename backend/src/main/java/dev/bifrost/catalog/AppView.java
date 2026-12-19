@@ -1,4 +1,4 @@
-package dev.sanctum.catalog;
+package dev.bifrost.catalog;
 
 /**
  * One card on the portal: the catalogue entry plus what Kubernetes says about it now.
@@ -10,12 +10,12 @@ package dev.sanctum.catalog;
  * @param message why the state is unknown or missing, for the card's tooltip
  */
 public record AppView(String id, String name, String description, String url, String group, String accent,
-		String glyph, String namespace, String deployment, String state, String version, String image, int ready,
+		String namespace, String deployment, String state, String version, String image, int ready,
 		int replicas, String since, String message) {
 
 	static AppView of(CatalogProperties.App app, String state, String version, String image, int ready, int replicas,
 			String since, String message) {
-		return new AppView(app.id(), app.name(), app.description(), app.url(), app.group(), app.accent(), app.glyph(),
+		return new AppView(app.id(), app.name(), app.description(), app.url(), app.group(), app.accent(),
 				app.namespace(), app.deployment(), state, version, image, ready, replicas, since, message);
 	}
 }

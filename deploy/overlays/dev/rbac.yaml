@@ -1,21 +1,21 @@
-# Sanctum may read Deployments in the two namespaces of dev, and nowhere else. Each RoleBinding names its own
+# Bifrost may read Deployments in the two namespaces of dev, and nowhere else. Each RoleBinding names its own
 # namespace on purpose: the overlay only fills in namespaces that are missing (unsetOnly in kustomization.yaml).
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: sanctum-deployment-reader
+  name: bifrost-deployment-reader
   namespace: infra-dev
-  labels: {app.kubernetes.io/part-of: sanctum}
-roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: sanctum-deployment-reader}
+  labels: {app.kubernetes.io/part-of: bifrost}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: bifrost-deployment-reader}
 subjects:
-  - {kind: ServiceAccount, name: sanctum, namespace: infra-dev}
+  - {kind: ServiceAccount, name: bifrost, namespace: infra-dev}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: sanctum-deployment-reader
+  name: bifrost-deployment-reader
   namespace: product-dev
-  labels: {app.kubernetes.io/part-of: sanctum}
-roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: sanctum-deployment-reader}
+  labels: {app.kubernetes.io/part-of: bifrost}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: bifrost-deployment-reader}
 subjects:
-  - {kind: ServiceAccount, name: sanctum, namespace: infra-dev}
+  - {kind: ServiceAccount, name: bifrost, namespace: infra-dev}

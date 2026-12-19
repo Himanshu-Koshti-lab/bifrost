@@ -1,4 +1,4 @@
-package dev.sanctum.auth;
+package dev.bifrost.auth;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -19,12 +19,12 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 
 /**
- * "Sign in with Heimdall": Sanctum is a confidential client (secret + PKCE) and uses Spring Security's oauth2Login for
+ * "Sign in with Heimdall": Bifrost is a confidential client (secret + PKCE) and uses Spring Security's oauth2Login for
  * the protocol (state, nonce, code exchange, ID token signature and issuer). After sign-in the person's Heimdall
- * identity sits in Sanctum's HTTP session (cookie SANCTUM_SESSION); there is no database.
+ * identity sits in Bifrost's HTTP session (cookie BIFROST_SESSION); there is no database.
  * <p>
- * The client registration is built here instead of from discovery, because browsers and Sanctum reach Heimdall at
- * different addresses in kind, and so Sanctum starts even when Heimdall is down.
+ * The client registration is built here instead of from discovery, because browsers and Bifrost reach Heimdall at
+ * different addresses in kind, and so Bifrost starts even when Heimdall is down.
  */
 final class HeimdallSignIn {
 
@@ -60,7 +60,7 @@ final class HeimdallSignIn {
 		return request -> {
 			OidcUser user = oidc.loadUser(request);
 			if (!p.allows(user.getSubject())) {
-				log.warn("Heimdall account {} ({}) is not on SANCTUM_HEIMDALL_ALLOWED", user.getSubject(), user.getEmail());
+				log.warn("Heimdall account {} ({}) is not on BIFROST_HEIMDALL_ALLOWED", user.getSubject(), user.getEmail());
 				throw new OAuth2AuthenticationException(new OAuth2Error("not_allowed", user.getSubject(), null));
 			}
 			log.info("'{}' signed in with Heimdall", user.getPreferredUsername());

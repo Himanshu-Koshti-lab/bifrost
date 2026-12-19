@@ -1,4 +1,4 @@
-package dev.sanctum.web;
+package dev.bifrost.web;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

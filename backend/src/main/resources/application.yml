@@ -3,22 +3,22 @@ server:
   shutdown: graceful
   servlet:
     session:
-      # Sanctum's own cookie name, so it does not clash with the other apps on localhost (cookies ignore ports).
+      # Bifrost's own cookie name, so it does not clash with the other apps on localhost (cookies ignore ports).
       cookie:
-        name: SANCTUM_SESSION
+        name: BIFROST_SESSION
         same-site: lax
         http-only: true
-        # Secure cookie: turn on when Sanctum is served over HTTPS behind a proxy.
-        secure: ${SANCTUM_SECURE_COOKIE:false}
-      timeout: ${SANCTUM_SESSION_TIMEOUT:12h}
+        # Secure cookie: turn on when Bifrost is served over HTTPS behind a proxy.
+        secure: ${BIFROST_SECURE_COOKIE:false}
+      timeout: ${BIFROST_SESSION_TIMEOUT:12h}
 
 spring:
   application:
-    name: sanctum
+    name: bifrost
   # The catalogue of apps (deploy/base/apps.yml). In kind it is a ConfigMap mounted at /config/apps.yml, so a new app
-  # needs no new image. Locally `make backend` points SANCTUM_APPS_FILE at the repo's copy.
+  # needs no new image. Locally `make backend` points BIFROST_APPS_FILE at the repo's copy.
   config:
-    import: optional:file:${SANCTUM_APPS_FILE:../deploy/base/apps.yml}
+    import: optional:file:${BIFROST_APPS_FILE:../deploy/base/apps.yml}
 
 management:
   endpoints:
@@ -30,21 +30,21 @@ management:
       probes:
         enabled: true
 
-sanctum:
+bifrost:
   kube:
-    # Where Sanctum reads Deployments. Blank: the in-cluster API server with the pod's service account token.
+    # Where Bifrost reads Deployments. Blank: the in-cluster API server with the pod's service account token.
     # Locally: `kubectl proxy` (make backend starts one on 18105).
-    url: ${SANCTUM_KUBE_URL:}
+    url: ${BIFROST_KUBE_URL:}
     # How long an answer from Kubernetes is reused, so many open portals do not flood the API server.
-    cache-seconds: ${SANCTUM_KUBE_CACHE_SECONDS:5}
+    cache-seconds: ${BIFROST_KUBE_CACHE_SECONDS:5}
   auth:
-    # DEVELOPMENT ONLY: no sign-in at all. Sanctum refuses to start with neither this nor a Heimdall client secret.
-    open: ${SANCTUM_OPEN:false}
+    # DEVELOPMENT ONLY: no sign-in at all. Bifrost refuses to start with neither this nor a Heimdall client secret.
+    open: ${BIFROST_OPEN:false}
   heimdall:
     issuer: ${HEIMDALL_ISSUER:http://localhost:8196}
     url: ${HEIMDALL_URL:}
-    client-id: ${SANCTUM_HEIMDALL_CLIENT_ID:sanctum}
-    client-secret: ${SANCTUM_HEIMDALL_CLIENT_SECRET:}
+    client-id: ${BIFROST_HEIMDALL_CLIENT_ID:bifrost}
+    client-secret: ${BIFROST_HEIMDALL_CLIENT_SECRET:}
     # Heimdall account ids (sub) allowed in, comma-separated. Empty: every Heimdall account. Each app still checks
-    # its own sign-in; Sanctum only shows where the apps are.
-    allowed: ${SANCTUM_HEIMDALL_ALLOWED:}
+    # its own sign-in; Bifrost only shows where the apps are.
+    allowed: ${BIFROST_HEIMDALL_ALLOWED:}

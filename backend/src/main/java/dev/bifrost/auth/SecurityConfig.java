@@ -1,4 +1,4 @@
-package dev.sanctum.auth;
+package dev.bifrost.auth;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Who may call what: the UI's files, the sign-in endpoints and health probes are public; /api/** needs a Heimdall
- * sign-in (or nothing at all with SANCTUM_OPEN=true, for development). CSRF uses the double-submit cookie
+ * sign-in (or nothing at all with BIFROST_OPEN=true, for development). CSRF uses the double-submit cookie
  * (XSRF-TOKEN cookie, X-XSRF-TOKEN header), as in the other apps.
  */
 @Configuration
@@ -26,8 +26,8 @@ public class SecurityConfig {
 	@Bean
 	SecurityFilterChain api(HttpSecurity http, AuthProperties auth, HeimdallProperties heimdall) throws Exception {
 		if (!heimdall.enabled() && !auth.open()) {
-			throw new IllegalStateException("No sign-in configured: set SANCTUM_HEIMDALL_CLIENT_SECRET (Sign in with "
-					+ "Heimdall), or SANCTUM_OPEN=true for local development only");
+			throw new IllegalStateException("No sign-in configured: set BIFROST_HEIMDALL_CLIENT_SECRET (Sign in with "
+					+ "Heimdall), or BIFROST_OPEN=true for local development only");
 		}
 		http.csrf(c -> c.spa())
 			.formLogin(AbstractHttpConfigurer::disable)
@@ -55,7 +55,7 @@ public class SecurityConfig {
 				.failureHandler(HeimdallSignIn.failure()));
 		}
 		else {
-			log.warn("SANCTUM_OPEN=true: no sign-in, anyone who reaches Sanctum sees the portal (development only)");
+			log.warn("BIFROST_OPEN=true: no sign-in, anyone who reaches Bifrost sees the portal (development only)");
 			http.authorizeHttpRequests(a -> a.requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info")
 				.permitAll()
 				.requestMatchers("/actuator/**")

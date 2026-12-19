@@ -1,5 +1,5 @@
 # Infra apps of one environment share one namespace: infra-dev holds PGaas, vault-manager, RPaaS, Hawkeye, Heimdall,
-# Sanctum and Kafka (and Red Skull and the monitoring stack, one per cluster).
+# Bifrost and Kafka (and Red Skull and the monitoring stack, one per cluster).
 # Every infra repo applies these same objects (namespace, network policy, quota), so one app's `make undeploy`
 # never deletes them. Kept identical in each repo: change them everywhere at once.
 apiVersion: v1

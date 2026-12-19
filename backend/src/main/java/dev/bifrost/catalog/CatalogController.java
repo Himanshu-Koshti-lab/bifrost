@@ -1,4 +1,4 @@
-package dev.sanctum.catalog;
+package dev.bifrost.catalog;
 
 import java.util.List;
 

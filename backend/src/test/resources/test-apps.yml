@@ -1,4 +1,4 @@
-sanctum:
+bifrost:
   apps:
     - id: one
       name: One

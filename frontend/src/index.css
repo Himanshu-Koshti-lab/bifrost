@@ -1,4 +1,4 @@
-/* Sanctum: dark by default, light on request (theme.tsx). Mystic amber accent, after Doctor Strange's sling ring. */
+/* Bifrost: dark by default, light on request (theme.tsx). Rainbow-bridge accents: violet to cyan. */
 :root {
   --bg: #0b0c10;
   --surface: #12141a;
@@ -6,8 +6,9 @@
   --line: #242833;
   --text: #e7e9ef;
   --muted: #8c93a5;
-  --brand: #f59e0b;
-  --brand-2: #fbbf24;
+  --brand: #8b5cf6;
+  --brand-2: #06b6d4;
+  --rainbow: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #06b6d4, #8b5cf6);
   --ok: #22c55e;
   --warn: #f59e0b;
   --bad: #ef4444;
@@ -25,8 +26,8 @@
   --line: #e1e4ea;
   --text: #14161c;
   --muted: #5d6475;
-  --brand: #c2410c;
-  --brand-2: #ea580c;
+  --brand: #7c3aed;
+  --brand-2: #0891b2;
   --shadow: 0 10px 28px rgb(15 23 42 / 0.16);
   color-scheme: light;
 }
@@ -78,19 +79,19 @@ kbd {
   color: var(--brand);
 }
 
-.mandala {
-  color: var(--brand);
+.bridge {
   flex: none;
 }
 
-.mandala.spin .ring-b {
-  transform-origin: 16px 16px;
-  animation: turn 9s linear infinite;
+.bridge.pulse {
+  animation: glow 2.4s ease-in-out infinite;
 }
 
-.mandala.spin .ring-a {
-  transform-origin: 16px 16px;
-  animation: turn 24s linear infinite reverse;
+@keyframes glow {
+  50% {
+    opacity: 0.55;
+    filter: saturate(1.6);
+  }
 }
 
 .spin {
@@ -171,8 +172,9 @@ kbd {
 
 .btn.primary {
   border-color: transparent;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  color: #1a1206;
+  background: var(--rainbow);
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 }
 
 .btn.primary:hover {
@@ -204,6 +206,18 @@ kbd {
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
+}
+
+/* The bridge itself: a thin rainbow under the top bar. */
+.topbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--rainbow);
+  opacity: 0.8;
 }
 
 .brand {
@@ -376,7 +390,7 @@ kbd {
   height: 32px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  color: #1a1206;
+  color: #fff;
   font-weight: 700;
   font-size: 12px;
 }
@@ -531,7 +545,7 @@ kbd {
   transform: translateY(-1px) scale(0.99);
 }
 
-/* Faint concentric rings: Sanctum's mark, as on a card's hologram. */
+/* Faint concentric rings: Bifrost's mark, as on a card's hologram. */
 .card-rings {
   position: absolute;
   right: -70px;
@@ -629,37 +643,14 @@ kbd {
   }
 }
 
-.card-mid {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-}
 
-.emv {
-  fill: #e8c46a;
-  stroke: rgb(110 80 20 / 0.55);
-  stroke-width: 1;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
-}
 
-.emv rect {
-  fill: color-mix(in srgb, #f3d98b 85%, var(--accent));
-}
 
-.emv path {
-  fill: none;
-}
 
-.contactless {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.8);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
 
 .offline {
-  margin-left: auto;
+  align-self: flex-start;
+  margin-top: 10px;
   padding: 2px 8px;
   border-radius: 6px;
   background: rgb(0 0 0 / 0.35);
@@ -668,8 +659,8 @@ kbd {
 }
 
 .card-desc {
-  margin-top: 10px;
-  font-size: 12px;
+  margin-top: 14px;
+  font-size: 13px;
   line-height: 1.4;
   opacity: 0.9;
   display: -webkit-box;
@@ -716,29 +707,8 @@ kbd {
   margin-top: 4px;
 }
 
-/* The "network logo": two overlapping rings and the app's letters. */
-.glyph {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 36px;
-}
 
-.glyph-ring {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 18px 18px, rgb(255 255 255 / 0.28) 0 17px, transparent 18px),
-    radial-gradient(circle at 36px 18px, rgb(0 0 0 / 0.25) 0 17px, transparent 18px);
-}
 
-.glyph-text {
-  position: relative;
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-}
 
 .card.skeleton {
   background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface) 50%, var(--surface-2) 70%);

@@ -1,4 +1,4 @@
-# Sanctum in the dev environment: namespace infra-dev, reading apps in infra-dev and product-dev.
+# Bifrost in the dev environment: namespace infra-dev, reading apps in infra-dev and product-dev.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -15,16 +15,16 @@ transformers:
       namespace: infra-dev
     unsetOnly: true
 patches:
-  - target: {kind: Deployment, name: sanctum}
+  - target: {kind: Deployment, name: bifrost}
     patch: |-
       apiVersion: apps/v1
       kind: Deployment
-      metadata: {name: sanctum}
+      metadata: {name: bifrost}
       spec:
         template:
           spec:
             containers:
-              - name: sanctum
+              - name: bifrost
                 env:
                   # Sign in with Heimdall: the issuer browsers use (its port-forward) and its in-cluster address.
                   - {name: HEIMDALL_ISSUER, value: "http://localhost:8196"}

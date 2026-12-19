@@ -16,7 +16,7 @@ export default function App() {
       .catch(() => setMe(null))
   }, [])
 
-  if (me === undefined) return <div className="boot"><Mandala size={56} spin /></div>
+  if (me === undefined) return <div className="boot"><Bridge size={64} pulse /></div>
   if (me === null) return <SignIn options={options} />
   return <Portal me={me} onSignedOut={() => setMe(null)} />
 }
@@ -26,7 +26,7 @@ export default function App() {
 const SIGNIN_MESSAGES: Record<string, string> = {
   failed: 'Signing in with Heimdall did not work. Try again.',
   cancelled: 'You cancelled at Heimdall.',
-  'not-allowed': 'Your Heimdall account is not allowed into Sanctum. Ask an admin to add your account id:',
+  'not-allowed': 'Your Heimdall account is not allowed into Bifrost. Ask an admin to add your account id:',
 }
 
 function SignIn({ options }: { options: Options | null }) {
@@ -36,9 +36,9 @@ function SignIn({ options }: { options: Options | null }) {
   return (
     <main className="signin">
       <div className="signin-card">
-        <Mandala size={84} spin />
-        <h1>Sanctum</h1>
-        <p className="muted">Every app of the suite, behind one door.</p>
+        <Bridge size={96} pulse />
+        <h1>Bifrost</h1>
+        <p className="muted">The bridge to every app of the suite.</p>
         {code && (
           <div className="notice" role="alert">
             {SIGNIN_MESSAGES[code] ?? 'Sign-in did not work.'}
@@ -120,9 +120,9 @@ function Portal({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
     <div className="shell">
       <header className="topbar">
         <div className="brand">
-          <Mandala size={26} />
-          <span className="brand-name">Sanctum</span>
-          <span className="brand-tag">one door to every app</span>
+          <Bridge size={30} />
+          <span className="brand-name">Bifrost</span>
+          <span className="brand-tag">the bridge to every app</span>
         </div>
         <div className="search">
           <SearchIcon />
@@ -162,7 +162,7 @@ function Portal({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
         </div>
       </header>
 
-      {me.open && <div className="banner">Development mode: no sign-in (SANCTUM_OPEN=true).</div>}
+      {me.open && <div className="banner">Development mode: no sign-in (BIFROST_OPEN=true).</div>}
       {error && <div className="banner error">Cannot load the apps: {error}</div>}
 
       <main className="grid" aria-busy={apps === null}>
@@ -187,19 +187,12 @@ const STATE_LABEL: Record<State, string> = {
   external: 'External',
 }
 
-function open(app: PortalApp) {
-  // A window of its own (not a tab), and no window.opener: the app cannot reach back into Sanctum.
-  const w = Math.min(1600, window.screen.availWidth - 80)
-  const h = Math.min(1000, window.screen.availHeight - 80)
-  window.open(app.url, '_blank', `noopener,noreferrer,popup,width=${w},height=${h}`)
-}
-
 function AppCard({ app, reachable }: { app: PortalApp; reachable: boolean | undefined }) {
   const dim = app.state === 'stopped' || app.state === 'missing'
   const replicas = app.replicas > 0 ? ` ${app.ready}/${app.replicas}` : ''
   const offline = reachable === false
   const title = [
-    `Open ${app.name} in a new window`,
+    `Open ${app.name} in a new tab`,
     app.image && `image ${app.image}`,
     app.message,
     offline && `${app.url} does not answer from this browser (port-forward not running?)`,
@@ -214,13 +207,6 @@ function AppCard({ app, reachable }: { app: PortalApp; reachable: boolean | unde
       rel="noopener noreferrer"
       title={title}
       style={{ '--accent': app.accent } as React.CSSProperties}
-      onClick={(e) => {
-        // Plain click: a new window. Ctrl/Cmd/middle click keep the browser's own new-tab behaviour.
-        if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-          e.preventDefault()
-          open(app)
-        }
-      }}
     >
       <span className="card-rings" aria-hidden />
       <span className="card-shine" aria-hidden />
@@ -237,11 +223,7 @@ function AppCard({ app, reachable }: { app: PortalApp; reachable: boolean | unde
         </span>
       </span>
 
-      <span className="card-mid">
-        <Chip />
-        <Contactless />
-        {offline && <span className="offline">no answer at {new URL(app.url).host}</span>}
-      </span>
+      {offline && <span className="offline">no answer at {new URL(app.url).host}</span>}
 
       <span className="card-desc">{app.description}</span>
 
@@ -255,10 +237,6 @@ function AppCard({ app, reachable }: { app: PortalApp; reachable: boolean | unde
             <span className="field-label">{app.since ? 'Up since' : 'Address'}</span>
             <span className="field-value">{app.since ? since(app.since) : new URL(app.url).host}</span>
           </span>
-        </span>
-        <span className="glyph" aria-hidden>
-          <span className="glyph-ring" />
-          <span className="glyph-text">{app.glyph}</span>
         </span>
       </span>
     </a>
@@ -326,7 +304,7 @@ function ProfileMenu({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
           {!me.open && (
             <button className="menu-item" role="menuitem" onClick={signOut}>
               <SignOutIcon /> Sign out
-              <span className="menu-hint">Sanctum only; Heimdall stays signed in</span>
+              <span className="menu-hint">Bifrost only; Heimdall stays signed in</span>
             </button>
           )}
         </div>
@@ -337,31 +315,15 @@ function ProfileMenu({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
 
 /* ---------------------------------------------------------------- icons */
 
-/** Sanctum's mark: two rings and an eye, after the Eye of Agamotto. */
-function Mandala({ size, spin = false }: { size: number; spin?: boolean }) {
-  return (
-    <svg className={spin ? 'mandala spin' : 'mandala'} width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-      <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="1.4" className="ring-a" />
-      <circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" strokeWidth="1.1" strokeDasharray="2.2 1.8" className="ring-b" />
-      <path d="M8.5 16c2.2-3.4 4.7-5 7.5-5s5.3 1.6 7.5 5c-2.2 3.4-4.7 5-7.5 5s-5.3-1.6-7.5-5z" fill="currentColor" />
-      <circle cx="16" cy="16" r="2.3" fill="var(--bg)" />
-    </svg>
-  )
-}
+/** Bifrost's mark: the rainbow bridge, five arcs over the realms. */
+const ARCS = ['#ef4444', '#f59e0b', '#22c55e', '#06b6d4', '#8b5cf6']
 
-function Chip() {
+function Bridge({ size, pulse = false }: { size: number; pulse?: boolean }) {
   return (
-    <svg className="emv" width="40" height="30" viewBox="0 0 40 30" aria-hidden>
-      <rect x="0.5" y="0.5" width="39" height="29" rx="5" />
-      <path d="M0.5 10h11M0.5 20h11M28.5 10h11M28.5 20h11M11.5 0.5v29M28.5 0.5v29M11.5 15h17" />
-    </svg>
-  )
-}
-
-function Contactless() {
-  return (
-    <svg className="contactless" width="20" height="20" viewBox="0 0 24 24" aria-hidden>
-      <path d="M8 7.5a6 6 0 0 1 0 9M11.5 5a10 10 0 0 1 0 14M15 2.5a14 14 0 0 1 0 19" />
+    <svg className={pulse ? 'bridge pulse' : 'bridge'} width={size} height={size * 0.62} viewBox="0 0 40 25" aria-hidden>
+      {ARCS.map((c, i) => (
+        <path key={c} d={`M${3 + i * 2.6} 23 A${17 - i * 2.6} ${17 - i * 2.6} 0 0 1 ${37 - i * 2.6} 23`} fill="none" stroke={c} strokeWidth="2.2" strokeLinecap="round" />
+      ))}
     </svg>
   )
 }

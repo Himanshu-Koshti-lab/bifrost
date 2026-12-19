@@ -1,4 +1,4 @@
-package dev.sanctum.catalog;
+package dev.bifrost.catalog;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -6,9 +6,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import dev.sanctum.catalog.CatalogProperties.App;
-import dev.sanctum.kube.KubeClient;
-import dev.sanctum.kube.KubeProperties;
+import dev.bifrost.catalog.CatalogProperties.App;
+import dev.bifrost.kube.KubeClient;
+import dev.bifrost.kube.KubeProperties;
 import tools.jackson.databind.json.JsonMapper;
 
 class CatalogServiceTest {
@@ -16,7 +16,7 @@ class CatalogServiceTest {
 	private final JsonMapper json = JsonMapper.builder().build();
 
 	private final App app = new App("ers", "ERS", "d", "http://localhost:8198", "product", "product-dev", "ers", null,
-			"#d97706", "ERS");
+			"#d97706");
 
 	@Test
 	void versionIsTheImageTag() {

@@ -483,21 +483,21 @@ kbd {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 340px);
-  justify-content: center;
-  gap: 26px;
-  padding: 28px 18px 40px;
+  /* As many cards as fit (5 at 1500 px, 6 at 1920 px), stretched to fill the row: no ragged space on the right. */
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 16px;
+  padding: 18px 18px 32px;
 }
 
 .card {
   --accent: #64748b;
   position: relative;
-  width: 340px;
+  width: 100%;
   aspect-ratio: 85.6 / 53.98;
   display: flex;
   flex-direction: column;
-  padding: 16px 18px 14px;
-  border-radius: 15px;
+  padding: 13px 15px 12px;
+  border-radius: 13px;
   overflow: hidden;
   isolation: isolate;
   color: #fff;
@@ -515,7 +515,7 @@ kbd {
 
 .card:hover,
 .card:focus-visible {
-  transform: translateY(-4px) rotate(-0.6deg);
+  transform: translateY(-3px);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.22) inset,
     0 22px 40px -12px color-mix(in srgb, var(--accent) 80%, black),
@@ -535,10 +535,10 @@ kbd {
 /* Faint concentric rings: Bifrost's mark, as on a card's hologram. */
 .card-rings {
   position: absolute;
-  right: -70px;
-  bottom: -90px;
-  width: 260px;
-  height: 260px;
+  right: -60px;
+  bottom: -80px;
+  width: 210px;
+  height: 210px;
   border-radius: 50%;
   z-index: -1;
   background: repeating-radial-gradient(circle, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 14px);
@@ -575,7 +575,7 @@ kbd {
 
 .card-name {
   display: block;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.01em;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
@@ -646,8 +646,8 @@ kbd {
 }
 
 .card-desc {
-  margin-top: 14px;
-  font-size: 13px;
+  margin-top: 8px;
+  font-size: 12px;
   line-height: 1.4;
   opacity: 0.9;
   display: -webkit-box;
@@ -665,7 +665,7 @@ kbd {
 
 .card-fields {
   display: flex;
-  gap: 18px;
+  gap: 16px;
 }
 
 .field {
@@ -682,7 +682,7 @@ kbd {
 
 .card-version {
   font-family: var(--mono);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 -1px 0 rgb(255 255 255 / 0.15);
@@ -691,7 +691,7 @@ kbd {
 .field-value {
   font-family: var(--mono);
   font-size: 11.5px;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 

@@ -711,6 +711,42 @@ kbd {
   }
 }
 
+.section-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* A thin label, pulled close to its cards: the grid gap would otherwise double the space. */
+  margin: 0 0 -10px;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-head:not(:first-child) {
+  margin-top: 2px;
+}
+
+.section-head .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok, #22c55e);
+}
+
+.section-stopped .dot {
+  background: var(--muted);
+}
+
+.section-count {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+
 .empty {
   grid-column: 1 / -1;
   text-align: center;

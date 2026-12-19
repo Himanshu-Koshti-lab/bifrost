@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, HttpError, reachable, type App as PortalApp, type Me, type Options, type State } from './api'
 import { ThemeSwitch } from './theme'
 
@@ -168,7 +168,21 @@ function Portal({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
       <main className="grid" aria-busy={apps === null}>
         {apps === null
           ? Array.from({ length: 6 }, (_, i) => <div key={i} className="card skeleton" />)
-          : shown.map((a) => <AppCard key={a.id} app={a} reachable={links[a.id]} />)}
+          : SECTIONS.map((sec) => {
+              const list = shown.filter((a) => sec.states.includes(a.state))
+              if (list.length === 0) return null
+              return (
+                <Fragment key={sec.id}>
+                  <h2 className={`section-head section-${sec.id}`}>
+                    <span className="dot" /> {sec.title}
+                    <span className="section-count">{list.length}</span>
+                  </h2>
+                  {list.map((a) => (
+                    <AppCard key={a.id} app={a} reachable={links[a.id]} />
+                  ))}
+                </Fragment>
+              )
+            })}
         {apps !== null && shown.length === 0 && <p className="empty muted">No app matches “{query}”.</p>}
       </main>
     </div>
@@ -176,6 +190,12 @@ function Portal({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
 }
 
 /* ---------------------------------------------------------------- card */
+
+/** The board is split in two: apps that are up first, then the ones that are not. */
+const SECTIONS: { id: string; title: string; states: State[] }[] = [
+  { id: 'running', title: 'Running', states: ['running', 'degraded', 'external'] },
+  { id: 'stopped', title: 'Stopped', states: ['stopped', 'down', 'missing', 'unknown'] },
+]
 
 const STATE_LABEL: Record<State, string> = {
   running: 'Running',

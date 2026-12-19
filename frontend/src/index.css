@@ -711,6 +711,44 @@ kbd {
   }
 }
 
+.section-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 -4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.section-head:not(:first-child) {
+  margin-top: 18px;
+}
+
+.section-head .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok, #22c55e);
+}
+
+.section-stopped .dot {
+  background: var(--muted);
+}
+
+.section-count {
+  font-variant-numeric: tabular-nums;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  letter-spacing: 0;
+}
+
 .empty {
   grid-column: 1 / -1;
   text-align: center;

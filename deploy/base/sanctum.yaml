@@ -1,0 +1,93 @@
+# Sanctum reads Deployments (version = image tag, state = ready replicas) through the Kubernetes API with its own
+# service account. What it may read: get/list on Deployments, granted per namespace by RoleBindings in the overlay.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sanctum
+  labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+---
+# A ClusterRole is only the list of rights; it grants nothing until a RoleBinding uses it in a namespace. So one
+# definition, bound in infra-dev and product-dev only (deploy/overlays/dev/rbac.yaml), not cluster-wide.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sanctum-deployment-reader
+  labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sanctum
+  labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+spec:
+  selector: {app.kubernetes.io/name: sanctum}
+  ports:
+    - name: http
+      port: 8105
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sanctum
+  labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+spec:
+  # One replica: sign-in sessions live in the pod's memory (a restart signs people out; Heimdall signs them straight
+  # back in through its account chooser).
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: sanctum}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: sanctum, app.kubernetes.io/part-of: sanctum}
+    spec:
+      enableServiceLinks: false
+      serviceAccountName: sanctum   # its token is mounted: Sanctum itself calls the Kubernetes API
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: sanctum
+          image: sanctum:0.1.0               # the release version: bumped with backend/pom.xml
+          imagePullPolicy: IfNotPresent      # loaded into kind by `make deploy`, not pulled from a registry
+          ports:
+            - name: http
+              containerPort: 8105
+          envFrom:
+            # SANCTUM_HEIMDALL_CLIENT_SECRET (`make heimdall-secret`). Without it Sanctum does not start: there is
+            # no other sign-in.
+            - secretRef: {name: sanctum-heimdall}
+          env:
+            - {name: SANCTUM_APPS_FILE, value: /config/apps.yml}
+          volumeMounts:
+            - {name: apps, mountPath: /config, readOnly: true}
+            - {name: tmp, mountPath: /tmp}   # the root filesystem is read-only; Tomcat needs a temp dir
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 15
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 20m, memory: 192Mi}
+            limits: {memory: 320Mi}    # the JVM heap is 60% of this (JAVA_TOOL_OPTIONS in the Dockerfile)
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+      volumes:
+        # The catalogue. kustomize names the ConfigMap with a hash of apps.yml, so editing it rolls the pod.
+        - name: apps
+          configMap: {name: sanctum-apps}
+        - name: tmp
+          emptyDir: {}

@@ -1,0 +1,14 @@
+# What Sanctum runs, the same in every environment. No namespace here: each overlay (deploy/overlays/<env>/) sets it,
+# with what differs per env. Deploy with `make deploy ENV=dev`; `kubectl kustomize deploy/overlays/dev` shows the result.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - sanctum.yaml
+# The catalogue of apps as a ConfigMap. The name gets a hash of the content, and the Deployment is rewritten to it, so
+# `make deploy` after an edit rolls Sanctum without a new image.
+configMapGenerator:
+  - name: sanctum-apps
+    files:
+      - apps.yml
+    options:
+      labels: {app.kubernetes.io/part-of: sanctum}

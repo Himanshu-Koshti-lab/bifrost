@@ -1,0 +1,101 @@
+# The apps on Sanctum's portal, in this order. In kind this file is the ConfigMap sanctum-apps (kustomize builds it,
+# and a change rolls Sanctum by itself); locally `make backend` reads it from here.
+#
+#   url          where the browser opens the app: its kubectl port-forward on localhost
+#   namespace,   the Deployment whose image tag is the version and whose ready replicas are the state;
+#   deployment   leave both out for an app outside Kubernetes
+#   container    which container's image is the version (default: the one named like the deployment)
+#   group        infra or product
+#   accent       the card colour; glyph: the letters on the card
+sanctum:
+  apps:
+    - id: red-skull
+      name: Red Skull
+      description: Kubernetes console. Pods, logs, port-forwards and a map of the cluster.
+      url: http://localhost:8091
+      group: infra
+      namespace: infra-dev
+      deployment: red-skull
+      accent: "#dc2626"
+      glyph: RS
+    - id: hawkeye
+      name: Hawkeye
+      description: Kafka console. Topics, consumer groups and the live event flow.
+      url: http://localhost:8195
+      group: infra
+      namespace: infra-dev
+      deployment: hawkeye
+      accent: "#9333ea"
+      glyph: HE
+    - id: heimdall
+      name: Heimdall
+      description: Identity provider. "Sign in with Heimdall" for every app (OpenID Connect).
+      url: http://localhost:8196
+      group: infra
+      namespace: infra-dev
+      deployment: heimdall
+      accent: "#0d9488"
+      glyph: HD
+    - id: pgaas
+      name: PGaas
+      description: Postgres as a service. Databases on request, delivered by the pgaas-agent.
+      url: http://localhost:8102
+      group: infra
+      namespace: infra-dev
+      deployment: pgaas
+      accent: "#2563eb"
+      glyph: PG
+    - id: rpaas
+      name: RPaaS
+      description: Release platform. Releases and their ServiceNow change requests.
+      url: http://localhost:8101
+      group: infra
+      namespace: infra-dev
+      deployment: rpaas
+      accent: "#ea580c"
+      glyph: RP
+    - id: vault-manager
+      name: Vault Manager
+      description: Secrets vault. Write-only secrets, read by apps, never shown again.
+      url: http://localhost:8103
+      group: infra
+      namespace: infra-dev
+      deployment: vault-manager
+      accent: "#65a30d"
+      glyph: VM
+    - id: eds
+      name: EDS
+      description: Event Data Service. Validates card swipes on Kafka and approves them.
+      url: http://localhost:8197
+      group: product
+      namespace: product-dev
+      deployment: eds
+      accent: "#0891b2"
+      glyph: EDS
+    - id: ers
+      name: ERS
+      description: Event Register Service. Apps register to produce or consume versioned events.
+      url: http://localhost:8198
+      group: product
+      namespace: product-dev
+      deployment: ers
+      accent: "#d97706"
+      glyph: ERS
+    - id: falcon
+      name: Falcon
+      description: Spending dashboard. Approved card swipes by card and merchant.
+      url: http://localhost:8199
+      group: product
+      namespace: product-dev
+      deployment: falcon
+      accent: "#4f46e5"
+      glyph: FA
+    - id: taskmanager
+      name: TaskManager
+      description: Task tracker. Tasks, boards and due dates.
+      url: http://localhost:8104
+      group: product
+      namespace: product-dev
+      deployment: taskmanager
+      accent: "#059669"
+      glyph: TM

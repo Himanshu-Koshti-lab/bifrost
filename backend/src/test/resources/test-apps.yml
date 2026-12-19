@@ -1,0 +1,13 @@
+sanctum:
+  apps:
+    - id: one
+      name: One
+      description: The first app.
+      url: http://localhost:1
+      group: infra
+      namespace: ns
+      deployment: one
+      accent: "#123456"
+    - id: outside
+      name: Outside
+      url: https://example.org

@@ -1,0 +1,31 @@
+# Sanctum in the dev environment: namespace infra-dev, reading apps in infra-dev and product-dev.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - rbac.yaml
+  - ../../base
+# Like `namespace: infra-dev`, but only for objects without one: the RoleBinding in product-dev keeps its namespace.
+transformers:
+  - |-
+    apiVersion: builtin
+    kind: NamespaceTransformer
+    metadata:
+      name: namespace
+      namespace: infra-dev
+    unsetOnly: true
+patches:
+  - target: {kind: Deployment, name: sanctum}
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: {name: sanctum}
+      spec:
+        template:
+          spec:
+            containers:
+              - name: sanctum
+                env:
+                  # Sign in with Heimdall: the issuer browsers use (its port-forward) and its in-cluster address.
+                  - {name: HEIMDALL_ISSUER, value: "http://localhost:8196"}
+                  - {name: HEIMDALL_URL, value: "http://heimdall.infra-dev.svc.cluster.local:8096"}

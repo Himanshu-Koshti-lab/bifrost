@@ -1,4 +1,4 @@
-/* Bifrost: dark by default, light on request (theme.tsx). Rainbow-bridge accents: violet to cyan. */
+/* Bifrost: dark by default, light on request (theme.tsx). Violet-to-cyan accents; the mark is an open door. */
 :root {
   --bg: #0b0c10;
   --surface: #12141a;
@@ -79,11 +79,12 @@ kbd {
   color: var(--brand);
 }
 
-.bridge {
+.door {
   flex: none;
+  color: var(--text);
 }
 
-.bridge.pulse {
+.door.pulse {
   animation: glow 2.4s ease-in-out infinite;
 }
 

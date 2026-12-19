@@ -16,7 +16,7 @@ export default function App() {
       .catch(() => setMe(null))
   }, [])
 
-  if (me === undefined) return <div className="boot"><Bridge size={64} pulse /></div>
+  if (me === undefined) return <div className="boot"><Door size={56} pulse /></div>
   if (me === null) return <SignIn options={options} />
   return <Portal me={me} onSignedOut={() => setMe(null)} />
 }
@@ -36,7 +36,7 @@ function SignIn({ options }: { options: Options | null }) {
   return (
     <main className="signin">
       <div className="signin-card">
-        <Bridge size={96} pulse />
+        <Door size={84} pulse />
         <h1>Bifrost</h1>
         <p className="muted">The bridge to every app of the suite.</p>
         {code && (
@@ -120,7 +120,7 @@ function Portal({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
     <div className="shell">
       <header className="topbar">
         <div className="brand">
-          <Bridge size={30} />
+          <Door size={28} />
           <span className="brand-name">Bifrost</span>
           <span className="brand-tag">the bridge to every app</span>
         </div>
@@ -315,15 +315,25 @@ function ProfileMenu({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
 
 /* ---------------------------------------------------------------- icons */
 
-/** Bifrost's mark: the rainbow bridge, five arcs over the realms. */
-const ARCS = ['#ef4444', '#f59e0b', '#22c55e', '#06b6d4', '#8b5cf6']
-
-function Bridge({ size, pulse = false }: { size: number; pulse?: boolean }) {
+/** Bifrost's mark: an open door with light coming through. */
+function Door({ size, pulse = false }: { size: number; pulse?: boolean }) {
   return (
-    <svg className={pulse ? 'bridge pulse' : 'bridge'} width={size} height={size * 0.62} viewBox="0 0 40 25" aria-hidden>
-      {ARCS.map((c, i) => (
-        <path key={c} d={`M${3 + i * 2.6} 23 A${17 - i * 2.6} ${17 - i * 2.6} 0 0 1 ${37 - i * 2.6} 23`} fill="none" stroke={c} strokeWidth="2.2" strokeLinecap="round" />
-      ))}
+    <svg className={pulse ? 'door pulse' : 'door'} width={size} height={size} viewBox="0 0 32 32" aria-hidden>
+      <defs>
+        <linearGradient id="door-light" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#a78bfa" />
+          <stop offset="1" stopColor="#22d3ee" />
+        </linearGradient>
+      </defs>
+      {/* light spilling onto the floor */}
+      <path d="M9 28h14l5 3H4z" fill="url(#door-light)" opacity="0.35" />
+      {/* the doorway, lit */}
+      <rect x="9" y="3" width="14" height="25" rx="1.2" fill="url(#door-light)" />
+      {/* the frame */}
+      <rect x="9" y="3" width="14" height="25" rx="1.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      {/* the door, swung open on its left hinge */}
+      <path d="M9 3l7 2.4v25.2L9 28z" fill="currentColor" />
+      <circle cx="14.2" cy="17" r="0.9" fill="url(#door-light)" />
     </svg>
   )
 }

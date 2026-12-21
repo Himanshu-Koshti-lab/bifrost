@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, HttpError, reachable, type App as PortalApp, type Me, type Options, type State } from './api'
 import { ThemeSwitch } from './theme'
+import AboutButton from './About'
 
 const REFRESH_MS = 15_000
 
@@ -158,6 +159,7 @@ function Portal({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
           <button className="icon-btn" onClick={load} title="Refresh" aria-label="Refresh" disabled={loading}>
             <RefreshIcon spinning={loading} />
           </button>
+          <AboutButton />
           <ProfileMenu me={me} onSignedOut={onSignedOut} />
         </div>
       </header>

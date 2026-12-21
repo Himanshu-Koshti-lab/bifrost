@@ -18,6 +18,14 @@ description, its **live version** and its **state**. Click a card to open the ap
 
 Stack: Spring Boot 4.2 (Java 25) + React 19/Vite, no database. Sessions live in memory, so it runs one replica.
 
+## About
+
+**ⓘ About** (top right, or `#about`) shows how an app gets its card on Bifrost: a moving diagram of who talks to whom, the steps with copyable snippets, code examples and how each call is secured.
+
+| The About page | Who talks to whom, in order |
+|---|---|
+| ![About: what Bifrost is and how to connect your app](docs/screenshots/about.png) | ![The moving diagram of the messages between your app and Bifrost](docs/screenshots/about-flow.gif) |
+
 ## Ports
 
 | What | Port |

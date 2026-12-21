@@ -5,6 +5,8 @@
 Bifrost is the one portal to every app of the suite. Each app is a credit-card-sized card with its name, a short
 description, its **live version** and its **state**. Click a card to open the app in a new tab.
 
+![Bifrost: running apps first, then stopped ones, each card with its version and uptime](docs/screenshots/portal.png)
+
 - **Version and state come from Kubernetes.** The version is the image tag of the app's Deployment (`ers:2.3.0` →
   `v2.3.0`). The state comes from its ready replicas: Running, Degraded, Down, Stopped, Not deployed.
 - **The browser checks each address too.** A card says "no answer at localhost:8101" when that app's port-forward is
@@ -17,6 +19,14 @@ description, its **live version** and its **state**. Click a card to open the ap
 - Search with `/`, filter by Infra or Product, dark/light theme, refresh every 15 s.
 
 Stack: Spring Boot 4.2 (Java 25) + React 19/Vite, no database. Sessions live in memory, so it runs one replica.
+
+## Screenshots
+
+| Light theme | Filtered to Product |
+|---|---|
+| ![The portal in the light theme](docs/screenshots/portal-light.png) | ![Only the Product apps (all stopped here, so each says no answer)](docs/screenshots/portal-product.png) |
+| **Sign-in** | **Profile menu** |
+| ![Sign in with Heimdall](docs/screenshots/sign-in.png) | ![Profile menu: account, theme, sign out of Bifrost only](docs/screenshots/profile-menu.png) |
 
 ## About
 

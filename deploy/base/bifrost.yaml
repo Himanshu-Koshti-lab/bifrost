@@ -54,7 +54,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: bifrost
-          image: bifrost:0.1.0               # the release version: bumped with backend/pom.xml
+          image: bifrost:0.2.0               # the release version: bumped with backend/pom.xml
           imagePullPolicy: IfNotPresent      # loaded into kind by `make deploy`, not pulled from a registry
           ports:
             - name: http

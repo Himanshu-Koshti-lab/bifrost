@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-22)
 ### Added
 - **About** (`ⓘ About` at the top right, `#about`): how an app gets its card on Bifrost. A moving diagram plays the messages
   between your app and Bifrost in order, followed by the steps with copyable snippets, code examples and a

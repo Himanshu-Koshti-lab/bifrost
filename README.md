@@ -16,17 +16,17 @@ description, its **live version** and its **state**. Click a card to open the ap
   you signed in to Heimdall.
 - **The catalogue is a file**, [`deploy/base/apps.yml`](deploy/base/apps.yml), which becomes a ConfigMap in kind. To
   add an app, edit the file and run `make deploy`. No code change is needed.
-- Search with `/`, filter by Infra or Product, dark/light theme, refresh every 15 s.
+- Search with `/`, filter by Infra or Product, refresh every 15 s. Light theme only.
 
 Stack: Spring Boot 4.2 (Java 25) + React 19/Vite, no database. Sessions live in memory, so it runs one replica.
 
 ## Screenshots
 
-| Light theme | Filtered to Product |
+| Filtered to Product | Sign-in |
 |---|---|
-| ![The portal in the light theme](docs/screenshots/portal-light.png) | ![Only the Product apps (all stopped here, so each says no answer)](docs/screenshots/portal-product.png) |
-| **Sign-in** | **Profile menu** |
-| ![Sign in with Heimdall](docs/screenshots/sign-in.png) | ![Profile menu: account, theme, sign out of Bifrost only](docs/screenshots/profile-menu.png) |
+| ![Only the Product apps (all stopped here, so each says no answer)](docs/screenshots/portal-product.png) | ![Sign in with Heimdall](docs/screenshots/sign-in.png) |
+
+![Profile menu: account, sign out of Bifrost only](docs/screenshots/profile-menu.png)
 
 ## About
 

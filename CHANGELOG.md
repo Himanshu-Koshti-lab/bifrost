@@ -6,6 +6,10 @@
   between your app and Bifrost in order, followed by the steps with copyable snippets, code examples and a
   who-talks-to-whom table. No API change.
 
+### Removed
+- **Dark theme.** Bifrost is light only: the Dark / Light switch is gone from the profile menu, a saved
+  `bifrost.theme` choice is ignored, and a dark OS setting no longer makes Bifrost dark.
+
 ## 0.1.0 (2026-12-19)
 
 ### Added

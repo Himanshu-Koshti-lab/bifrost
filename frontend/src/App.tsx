@@ -1,6 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, HttpError, reachable, type App as PortalApp, type Me, type Options, type State } from './api'
-import { ThemeSwitch } from './theme'
 import AboutButton from './About'
 
 const REFRESH_MS = 15_000
@@ -319,9 +318,6 @@ function ProfileMenu({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
               <span className="menu-name">{me.name}</span>
               <span className="menu-caption">{me.email ?? (me.open ? 'no sign-in (development)' : me.username)}</span>
             </span>
-          </div>
-          <div className="menu-row">
-            <ThemeSwitch />
           </div>
           {!me.open && (
             <button className="menu-item" role="menuitem" onClick={signOut}>

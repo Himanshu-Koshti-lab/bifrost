@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>dev.bifrost</groupId>
 	<artifactId>bifrost</artifactId>
-	<version>0.2.0</version>
+	<version>0.2.1</version>
 	<name>bifrost</name>
 	<description>Bifrost: one portal to every app of the suite, with each app's version and state read from Kubernetes</description>
 

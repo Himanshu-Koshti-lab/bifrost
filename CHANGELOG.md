@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 — 2026-12-23
 ### Changed
 - The ERS and EDS cards read the Deployments `event-register-service` and `event-data-service` (were `ers` and `eds`).
 

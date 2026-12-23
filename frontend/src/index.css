@@ -33,6 +33,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 14px/1.45 var(--sans);
+  /* 500, not 400: regular weight read too thin on the light surfaces. */
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
 }
 

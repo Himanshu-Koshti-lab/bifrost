@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+### Changed
+- The ERS and EDS cards read the Deployments `event-register-service` and `event-data-service` (were `ers` and `eds`).
+
 ## 0.2.1 — 2026-12-23
 ### Changed
 - **Bolder text.** The base font weight is 500 instead of 400, so body text no longer looks faint.

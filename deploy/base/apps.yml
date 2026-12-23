@@ -63,7 +63,7 @@ bifrost:
       url: http://localhost:8197
       group: product
       namespace: product-dev
-      deployment: eds
+      deployment: event-data-service
       accent: "#0891b2"
     - id: ers
       name: ERS
@@ -71,7 +71,7 @@ bifrost:
       url: http://localhost:8198
       group: product
       namespace: product-dev
-      deployment: ers
+      deployment: event-register-service
       accent: "#d97706"
     - id: falcon
       name: Falcon

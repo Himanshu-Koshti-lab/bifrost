@@ -5,6 +5,10 @@
 Bifrost is the one portal to every app of the suite. Each app is a credit-card-sized card with its name, a short
 description, its **live version** and its **state**. Click a card to open the app in a new tab.
 
+**Watch the video** (63 seconds, with sound):
+
+https://github.com/user-attachments/assets/ac3f093d-815a-467f-9388-073ba8b033be
+
 ![Bifrost: running apps first, then stopped ones, each card with its version and uptime](docs/screenshots/portal.png)
 
 - **Version and state come from Kubernetes.** The version is the image tag of the app's Deployment (`ers:2.3.0` →
